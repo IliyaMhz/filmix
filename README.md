@@ -1,16 +1,303 @@
-# React + Vite
+<div dir="rtl" align="center">
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# 🎬 فیلمیکس | Filmix
 
-Currently, two official plugins are available:
+**سامانه‌ی فارسی کشف، جست‌وجو و تحلیل فیلم**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+پروژه‌ی دانشگاهی مهندسی کامپیوتر
 
-## React Compiler
+</div>
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+<div align="center">
 
-## Expanding the ESLint configuration
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES_Modules-F7DF1E?logo=javascript&logoColor=black)
+![API](https://img.shields.io/badge/Data-TMDB_API-01B4E4)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+</div>
+
+<div dir="rtl">
+
+| مشخصات | |
+|---|---|
+| توسعه‌دهنده | Iliya ([@IliyaMhz](https://github.com/IliyaMhz)) |
+| دانشگاه | «نام دانشگاه» |
+| درس | «نام درس» |
+| استاد | «نام استاد» |
+
+## فهرست
+
+1. [معرفی](#معرفی)
+2. [امکانات](#امکانات)
+3. [تصاویر برنامه](#تصاویر-برنامه)
+4. [فناوری‌ها](#فناوریها)
+5. [معماری](#معماری)
+6. [ساختار پروژه](#ساختار-پروژه)
+7. [ارتباط با API](#ارتباط-با-api)
+8. [مدیریت داده و وضعیت](#مدیریت-داده-و-وضعیت)
+9. [طراحی رابط کاربری](#طراحی-رابط-کاربری)
+10. [چالش‌ها و راه‌حل‌ها](#چالشها-و-راهحلها)
+11. [نصب و اجرا](#نصب-و-اجرا)
+12. [آزمون](#آزمون)
+13. [محدودیت‌ها و کارهای آینده](#محدودیتها-و-کارهای-آینده)
+
+## معرفی
+
+انتخاب فیلم از میان هزاران گزینه زمان‌بر است. **فیلمیکس** یک برنامه‌ی تک‌صفحه‌ای (SPA) فارسی و راست‌چین است که این انتخاب را ساده می‌کند. کاربر می‌تواند فیلم‌ها را کشف و جست‌وجو کند، جزئیاتشان را بخواند، کتابخانه‌ی شخصی بسازد، دو فیلم را مقایسه کند، کوییز بازی کند و آمار سلیقه‌ی خود را ببیند.
+
+داده‌ی فیلم‌ها از [The Movie Database (TMDB)](https://www.themoviedb.org) دریافت می‌شود و اطلاعات شخصی فقط در مرورگر کاربر ذخیره می‌شود.
+
+## امکانات
+
+### ۱. صفحه‌ی اصلی — `/`
+- اسلایدر سینمایی از فیلم‌های داغ هفته، با تغییر خودکار، دکمه‌های قبلی و بعدی و توقف پخش
+- توقف خودکار اسلایدر هنگام قرار گرفتن ماوس یا فوکوس روی آن
+- ردیف‌های داغ‌ها، محبوب‌ها، روی پرده، برترین امتیازها و به‌زودی
+- ردیف «پیشنهاد برای تو» بر اساس فیلم‌های ذخیره‌شده
+
+### ۲. جست‌وجوی پیشرفته — `/search`
+- جست‌وجو بر اساس نام، با پیشنهاد زنده و تأخیر هوشمند (debounce)
+- تاریخچه‌ی جست‌وجو و امکان پاک کردن آن
+- فیلتر ژانر، سال، حداقل و حداکثر امتیاز و زبان اصلی
+- مرتب‌سازی بر اساس محبوبیت، امتیاز، تاریخ و تعداد رأی
+- صفحه‌بندی، و نگهداری فیلترها در آدرس صفحه (قابل اشتراک‌گذاری)
+
+> در جست‌وجوی متنی فقط فیلتر سال فعال است، چون TMDB سایر فیلترها را در این حالت پشتیبانی نمی‌کند.
+
+### ۳. جزئیات فیلم — `/movie/:id`
+- پوستر، تصویر پس‌زمینه، خلاصه، امتیاز، تعداد رأی و ژانرها
+- کارگردان، بازیگران، تاریخ اکران، مدت، کشور، کمپانی، بودجه و فروش
+- پخش تریلر، گالری تصاویر، فیلم‌های مشابه و پیشنهادی
+- افزودن به لیست‌ها و اشتراک‌گذاری
+- نمایش «نامشخص» برای داده‌های ثبت‌نشده
+
+### ۴. کتابخانه‌ی شخصی — `/watchlist`
+- سه دسته: می‌خواهم ببینم، علاقه‌مندی‌ها و دیده‌شده
+- جلوگیری از ثبت تکراری، و ناسازگاری «دیده‌شده» با «می‌خواهم ببینم»
+- جست‌وجو، دسته‌بندی، مرتب‌سازی و شمارش
+- ماندگاری پس از بستن مرورگر
+
+### ۵. کشف فیلم — `/discover`
+- انتخاب چند ژانر، بازه‌ی سال، حداقل امتیاز، میزان شهرت و مرتب‌سازی
+- **گردونه‌ی انتخاب تصادفی** از نتایج واقعی، با لینک به صفحه‌ی فیلم
+
+### ۶. مقایسه — `/compare`
+- انتخاب دو فیلم و مقایسه‌ی کنار هم
+- جدول ویژگی‌ها با برجسته‌سازی مقدار بیشتر
+- نمودار امتیاز، محبوبیت، تعداد رأی و اطلاعات مالی
+- نمودار مالی فقط برای مقادیری که هر دو فیلم دارند
+
+### ۷. کوییز سینمایی — `/quiz`
+- چهار حالت: پوستر (تار)، خلاصه، بازیگران و سال ساخت
+- ده سؤال چهارگزینه‌ای با زمان ۲۰ ثانیه
+- بازخورد فوری، نوار پیشرفت، امتیاز نهایی و ذخیره‌ی بهترین رکورد
+
+### ۸. رادار فیلم — `/radar`
+- آمار شخصی: تعداد فیلم‌های هر دسته، زمان تماشا و ژانرهای محبوب
+- آمار TMDB: توزیع ژانر، سال و امتیاز در نمونه‌ی ۶۰ فیلم محبوب
+- تفکیک روشن آمار شخصی از آمار TMDB
+
+### ویژگی‌های سراسری
+- طراحی واکنش‌گرا برای موبایل، تبلت و دسکتاپ
+- ترنزیشن صفحات و ریزانیمیشن‌ها
+- حالت‌های بارگذاری (اسکلتون)، خطا با تلاش دوباره، و خالی
+- اعلان‌های Toast و صفحه‌ی 404
+
+## تصاویر برنامه
+
+| صفحه‌ی اصلی | جزئیات فیلم |
+|---|---|
+| ![صفحه اصلی](docs/screenshots/home.png) | ![جزئیات فیلم](docs/screenshots/details.png) |
+
+| کشف و گردونه | مقایسه |
+|---|---|
+| ![کشف](docs/screenshots/discover.png) | ![مقایسه](docs/screenshots/compare.png) |
+
+| کوییز | رادار |
+|---|---|
+| ![کوییز](docs/screenshots/quiz.png) | ![رادار](docs/screenshots/radar.png) |
+
+## فناوری‌ها
+
+| فناوری | کاربرد | دلیل انتخاب |
+|---|---|---|
+| React | ساخت رابط کاربری | معماری کامپوننتی و استفاده‌ی مجدد |
+| Vite | ابزار توسعه و Build | اجرای سریع و تنظیمات کم |
+| React Router | مسیریابی | ناوبری بدون بارگذاری مجدد |
+| Motion | انیمیشن | مدیریت ورود و خروج عناصر |
+| Recharts | نمودار | نمودارهای کامپوننتی و واکنش‌گرا |
+| Lucide React | آیکون | آیکون‌های سبک و یکدست |
+| Fetch API | دریافت داده | بومی مرورگر، بدون وابستگی اضافه |
+| LocalStorage | ذخیره‌سازی | بدون نیاز به سرور |
+| CSS Variables | استایل | دیزاین توکن‌های متمرکز |
+| وزیرمتن | فونت | خوانایی مناسب فارسی |
+| ESLint | کیفیت کد | کشف خطا پیش از اجرا |
+
+## معماری
+
+برنامه لایه‌بندی شده است تا هر بخش یک مسئولیت داشته باشد.
+
+</div>
+
+```mermaid
+flowchart TD
+    UI[Pages and Components] --> Hooks[Custom Hooks]
+    UI --> Context[Library and Toast Context]
+    Hooks --> Services[Services: tmdb, quiz]
+    Services --> HTTP[http.js]
+    HTTP --> API[(TMDB API)]
+    Context --> Storage[(LocalStorage)]
+```
+
+<div dir="rtl">
+
+### چرخه‌ی دریافت داده
+
+</div>
+
+```mermaid
+sequenceDiagram
+    participant P as Page
+    participant H as useFetch
+    participant S as Service
+    participant T as TMDB
+    P->>H: fetcher
+    H->>S: call with AbortSignal
+    S->>T: GET with Bearer token
+    T-->>S: JSON
+    S-->>H: data or error
+    H-->>P: data, error, isLoading, retry
+```
+
+<div dir="rtl">
+
+## ساختار پروژه
+
+</div>
+
+```text
+src/
+├── components/
+│   ├── charts/      StatChart
+│   ├── common/      Select, Pagination, StateMessage, ErrorBoundary
+│   ├── compare/     MoviePicker, CompareCharts
+│   ├── discover/    Wheel
+│   ├── layout/      Layout, Header, Footer
+│   ├── movie/       Hero, MovieCard, MovieRow, RecommendedRow,
+│   │                LibraryActions, TrailerModal
+│   ├── quiz/        Game
+│   └── search/      SearchBox
+├── context/         LibraryProvider, ToastProvider
+├── hooks/           useFetch, useDebounce, useSearchHistory, useLibrary, useToast
+├── pages/           Home, Search, MovieDetails, Watchlist,
+│                    Discover, Compare, Quiz, Radar, NotFound
+├── services/        http.js, tmdb.js, quiz.js
+├── styles/          design tokens and page styles
+├── utils/           format, filters, genres, stats, storage, motion, navigation
+├── App.jsx
+└── main.jsx
+```
+
+<div dir="rtl">
+
+## ارتباط با API
+
+تمام درخواست‌ها از تابع `request` در `services/http.js` می‌گذرند. این تابع آدرس پایه، احراز هویت، پارامترها، مهلت ۱۵ ثانیه‌ای، لغو درخواست و پیام‌های خطای فارسی را مدیریت می‌کند.
+
+| Endpoint | کاربرد |
+|---|---|
+| `/trending/movie/week` | اسلایدر و داغ‌ها |
+| `/movie/popular` | محبوب‌ها |
+| `/movie/top_rated` | برترین‌ها |
+| `/movie/now_playing` | روی پرده |
+| `/movie/upcoming` | به‌زودی |
+| `/movie/{id}` | جزئیات و مقایسه |
+| `/movie/{id}/credits` | کوییز بازیگران |
+| `/movie/{id}/recommendations` | پیشنهاد شخصی |
+| `/search/movie` | جست‌وجوی متنی |
+| `/discover/movie` | فیلتر، کشف و آمار |
+| `/genre/movie/list` | فهرست ژانرها |
+
+## مدیریت داده و وضعیت
+
+- **وضعیت سرور:** هوک `useFetch` داده، خطا، بارگذاری و تلاش دوباره را مدیریت می‌کند.
+- **وضعیت سراسری:** Context برای کتابخانه و Toast.
+- **وضعیت آدرس:** فیلترهای جست‌وجو و فیلم‌های مقایسه در URL.
+- **ذخیره‌ی محلی:**
+
+| کلید | محتوا |
+|---|---|
+| `filmix:library` | فیلم‌های ذخیره‌شده |
+| `filmix:searches` | تاریخچه‌ی جست‌وجو |
+| `filmix:quiz` | بهترین امتیازها |
+
+## طراحی رابط کاربری
+
+- ظاهر تاریک و سینمایی با رنگ تأکید `#FF6B35`
+- کاملاً راست‌چین، با اعداد فارسی و جداسازی متن انگلیسی با `<bdi>`
+- توکن‌های یکسان برای رنگ، فاصله، گوشه و تایپوگرافی
+- **دسترس‌پذیری:** HTML معنایی، پیمایش با صفحه‌کلید، فوکوس قابل مشاهده، ویژگی‌های ARIA و پشتیبانی از `prefers-reduced-motion`
+- **کارایی:** بارگذاری تنبل صفحه‌ها و تصاویر، تصاویر واکنش‌گرا و لغو درخواست‌های بی‌استفاده
+
+## چالش‌ها و راه‌حل‌ها
+
+| چالش | راه‌حل |
+|---|---|
+| خالی بودن نام فارسی ژانرها در TMDB | نگاشت فارسی بر اساس شناسه‌ی ژانر |
+| خالی بودن خلاصه‌ی فارسی برخی فیلم‌ها | استفاده از متن انگلیسی در اسلایدر و جزئیات |
+| محدودیت فیلتر در جست‌وجوی متنی | غیرفعال کردن شفاف فیلترها |
+| نمایش نادرست منوی `select` در حالت موبایل | ساخت کامپوننت `Select` با پشتیبانی صفحه‌کلید |
+| نتیجه‌ی قدیمی پس از تغییر سریع ورودی | لغو درخواست با `AbortController` |
+| حجم کتابخانه‌ی نمودار | بارگذاری تنبل صفحه‌ها |
+
+## نصب و اجرا
+
+**پیش‌نیاز:** Node.js نسخه‌ی 20.19 یا 22.12 به بالا، و توکن **API Read Access Token** از TMDB.
+
+</div>
+
+```bash
+git clone https://github.com/IliyaMhz/filmix.git
+cd filmix
+npm install
+cp .env.example .env   # put your token in .env
+npm run dev            # http://localhost:5173
+```
+
+```bash
+npm run lint
+npm run build
+npm run preview
+```
+
+<div dir="rtl">
+
+## آزمون
+
+آزمون‌ها دستی انجام شده‌اند:
+
+- [x] ناوبری و مسیرها
+- [x] دریافت داده از TMDB
+- [x] ماندگاری کتابخانه پس از Refresh
+- [x] نمای موبایل و دسکتاپ
+- [x] بررسی ESLint و Build
+
+## محدودیت‌ها و کارهای آینده
+
+**محدودیت‌ها**
+- توکن در کد مرورگر قابل مشاهده است.
+- کتابخانه فقط روی همان مرورگر ذخیره می‌شود.
+- دسترسی به TMDB و یوتیوب در برخی شبکه‌ها محدود است.
+
+**کارهای آینده**
+- پروکسی امن با ASP.NET Core
+- حساب کاربری و همگام‌سازی کتابخانه
+- آزمون خودکار
+- استقرار با Docker و CI/CD
+
+## منبع داده
+
+</div>
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
