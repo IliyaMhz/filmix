@@ -1,0 +1,116 @@
+.quiz-modes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--space-4);
+}
+
+.quiz-mode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-12) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.quiz-mode svg,
+.quiz-final svg {
+  color: var(--color-accent);
+}
+
+.quiz-card {
+  max-width: 40rem;
+  margin: var(--space-6) auto 0;
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-secondary);
+  text-align: center;
+}
+
+.quiz-final {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.quiz-status {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-sm);
+}
+
+.is-urgent {
+  color: var(--color-accent);
+  font-weight: 800;
+}
+
+.quiz-progress {
+  width: 100%;
+  height: 0.4rem;
+  margin-block: var(--space-3) var(--space-6);
+  accent-color: var(--color-accent);
+}
+
+.quiz-poster {
+  width: 12rem;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.quiz-poster img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  transition: filter 400ms;
+}
+
+.quiz-poster img.is-blurred {
+  filter: blur(14px);
+}
+
+.quiz-clue {
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-3);
+  margin-block-start: var(--space-6);
+}
+
+.quiz-option {
+  min-height: 3.25rem;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.quiz-option:disabled {
+  cursor: default;
+}
+
+.quiz-option.is-correct {
+  border-color: #34d399;
+  background: rgba(52, 211, 153, 0.18);
+}
+
+.quiz-option.is-wrong {
+  border-color: #f87171;
+  background: rgba(248, 113, 113, 0.18);
+}
+
+.quiz-feedback {
+  min-height: 1.8em;
+  margin-block: var(--space-4);
+}

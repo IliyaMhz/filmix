@@ -1,0 +1,68 @@
+.compare-slots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+  text-align: center;
+}
+
+.compare-poster {
+  width: min(100%, 14rem);
+  aspect-ratio: 2 / 3;
+  margin-inline: auto;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+
+.compare-slots h2 {
+  margin-block: var(--space-3);
+  font-size: var(--text-md);
+}
+
+.compare-hint {
+  margin-block-start: var(--space-16);
+  text-align: center;
+}
+
+.compare-table {
+  width: 100%;
+  margin-block-start: var(--space-8);
+  border-collapse: collapse;
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+  font-size: var(--text-sm);
+}
+
+.compare-table th,
+.compare-table td {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  text-align: center;
+}
+
+.compare-table th[scope='row'] {
+  color: var(--color-text-muted);
+}
+
+.compare-table .is-best {
+  color: var(--color-accent-soft);
+  font-weight: 700;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--space-4);
+  margin-block-start: var(--space-8);
+}
+
+.chart-card {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.chart-card figcaption {
+  margin-block-end: var(--space-3);
+  font-weight: 700;
+}

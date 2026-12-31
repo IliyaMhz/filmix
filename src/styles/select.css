@@ -1,0 +1,74 @@
+.select {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 9rem;
+}
+
+.select-label {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.select-anchor {
+  position: relative;
+}
+
+.select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 2.75rem;
+  padding-inline: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.select-trigger:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.select-list {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  inset-inline: 0;
+  z-index: 30;
+  max-height: 16rem;
+  overflow-y: auto;
+  padding: var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.6);
+  list-style: none;
+}
+
+.select-list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 2.5rem;
+  padding-inline: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-size: var(--text-sm);
+  text-align: start;
+  cursor: pointer;
+}
+
+.select-list button:hover,
+.select-list button:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  outline-offset: -2px;
+}
+
+.select-list button[aria-selected='true'] {
+  color: var(--color-accent-soft);
+}
