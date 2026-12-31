@@ -22,9 +22,6 @@
 | مشخصات | |
 |---|---|
 | توسعه‌دهنده | Iliya ([@IliyaMhz](https://github.com/IliyaMhz)) |
-| دانشگاه | «نام دانشگاه» |
-| درس | «نام درس» |
-| استاد | «نام استاد» |
 
 ## فهرست
 
@@ -300,4 +297,4 @@ npm run preview
 
 </div>
 
-This product uses the TMDB API but is not endorsed or certified by TMDB.
+This product uses the TMDB API.
